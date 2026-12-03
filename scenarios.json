@@ -9,6 +9,146 @@
         "He says a quiet life would kill him, which sounds dramatic, but with him it mostly sounds alive. He’s also really into my outfits. In a cute way, mostly. He’ll say things like, “You’d look amazing in something more fitted,” or “I bet you’d rock a different style.” I know he means well, and sometimes I do like the attention, especially when I’m wearing my kurtis and he says I look beautiful in them too.",
         "He keeps talking about “our future place” and how amazing it’ll look with Indian touches, which is sweet, even if I’m not exactly thinking that far ahead yet. The only little thing is that he always wants to know my schedule before the weekend, and if I mention a community meet-up or dinner with friends, he gets this disappointed face and says, “Come on, babe, don’t waste a good night.”",
         "I usually end up changing plans because he’s already made something exciting. Maybe I’m just not used to someone being this intentional. But I did notice I’ve started checking with him before I say yes to anything. Is it weird that I keep letting his plans win?"
+      ],
+      "clues": [
+        {
+          "id": "S-001-SN0001",
+          "quote": "I moved to Boston from Mumbai",
+          "group": "context",
+          "tip": "Location and migration background do cultural work immediately. It places her in a new city and a new social world, which matters because the relationship can start to become the main anchor."
+        },
+        {
+          "id": "S-001-SN0002",
+          "quote": "for grad school",
+          "group": "context",
+          "tip": "Her student status makes her life more provisional and easier to reorganize around someone else. It also quietly explains why a stable older partner can feel especially grounding."
+        },
+        {
+          "id": "S-001-SN0003",
+          "quote": "Ryan came into my life",
+          "group": "move",
+          "tip": "The phrasing makes him sound like a force that arrived and rearranged things. That kind of entrance often feels romantic early on, but it can also set up a world that starts orbiting him."
+        },
+        {
+          "id": "S-001-SN0004",
+          "quote": "He works in tech",
+          "group": "context",
+          "tip": "This is a straightforward status marker. His job gives him stability and a default confidence that can quietly widen the gap between them, especially in a new city."
+        },
+        {
+          "id": "S-001-SN0005",
+          "quote": "easy confidence",
+          "group": "her",
+          "tip": "This is the narrator admiring his self-possession. It sounds attractive, but it also hints that he carries the scene and expects to be the one who knows best."
+        },
+        {
+          "id": "S-001-SN0006",
+          "quote": "the good places are",
+          "group": "context",
+          "tip": "He is the one who knows the city and gets to decide what counts as worthwhile. That makes him the guide, which is flattering at first and can become a quiet form of control."
+        },
+        {
+          "id": "S-001-SN0007",
+          "quote": "took me out to the coast",
+          "group": "move",
+          "tip": "The surprise trip is exciting and generous, and it creates instant emotional momentum. It also teaches her that romance means following his plans and being available for his spontaneity."
+        },
+        {
+          "id": "S-001-SN0008",
+          "quote": "without telling me where we were going",
+          "group": "move",
+          "tip": "He withholds basic information while expecting trust. In the moment that can feel playful, but it also makes her compliance part of the date."
+        },
+        {
+          "id": "S-001-SN0009",
+          "quote": "Just trust me",
+          "group": "move",
+          "tip": "This is the cleanest little directive in the scene. It sounds reassuring, but it asks her to suspend her own judgment and let him steer."
+        },
+        {
+          "id": "S-001-SN0010",
+          "quote": "it’ll be fun",
+          "group": "move",
+          "tip": "Fun is the value word he uses to override hesitation. It makes the plan feel morally obvious, so her comfort becomes secondary to keeping the mood light."
+        },
+        {
+          "id": "S-001-SN0011",
+          "quote": "a normal Saturday into something bigger",
+          "group": "move",
+          "tip": "He recodes ordinary time as insufficient and positions himself as the one who upgrades life. That creates pressure to prefer his version of excitement over her own rhythm."
+        },
+        {
+          "id": "S-001-SN0012",
+          "quote": "a quiet life would kill him",
+          "group": "her",
+          "tip": "This is self-advertisement in plain sight. He is telling her that calm and routine are not just boring to him, but almost intolerable, which is useful information she is currently romanticizing."
+        },
+        {
+          "id": "S-001-SN0013",
+          "quote": "He’s also really into my outfits",
+          "group": "move",
+          "tip": "His attention to her clothes seems sweet, but it also establishes him as the evaluator of how she presents herself. That can slide into subtle correction without ever sounding harsh."
+        },
+        {
+          "id": "S-001-SN0014",
+          "quote": "You’d look amazing in something more fitted",
+          "group": "move",
+          "tip": "He is not just complimenting her, he is steering her appearance. The praise is wrapped in taste, which makes it harder to notice the pressure underneath."
+        },
+        {
+          "id": "S-001-SN0015",
+          "quote": "I bet you’d rock a different style",
+          "group": "move",
+          "tip": "This sounds playful, but it nudges her toward changing herself to stay admired. The line rewards flexibility in her and preference-setting in him."
+        },
+        {
+          "id": "S-001-SN0016",
+          "quote": "my kurtis",
+          "group": "context",
+          "tip": "This is a small but important marker of her own style and heritage. It matters because the outfit comments are happening against something culturally rooted, not against a blank wardrobe."
+        },
+        {
+          "id": "S-001-SN0017",
+          "quote": "our future place",
+          "group": "move",
+          "tip": "The future is already being spoken in the plural. That makes the relationship feel more established than it is, and it quietly pulls her into his timeline."
+        },
+        {
+          "id": "S-001-SN0018",
+          "quote": "Indian touches",
+          "group": "move",
+          "tip": "This is the kind of compliment that can feel affirming while also reducing her culture to decor. He is presenting himself as appreciative, but on his terms and in his space."
+        },
+        {
+          "id": "S-001-SN0019",
+          "quote": "he always wants to know my schedule",
+          "group": "move",
+          "tip": "This is one of the clearest recurring behaviors. Knowing her schedule lets him shape it, and it also creates the expectation that her time is available for his planning."
+        },
+        {
+          "id": "S-001-SN0020",
+          "quote": "community meet-up or dinner with friends",
+          "group": "context",
+          "tip": "These are her outside anchors, the parts of life that keep her connected to people from her own world. Their appearance matters because his plans start competing with those ties."
+        },
+        {
+          "id": "S-001-SN0021",
+          "quote": "Come on, babe, don’t waste a good night",
+          "group": "move",
+          "tip": "This is a soft pressure move. He makes her choice sound wasteful and lightly childish, so saying no would make her look like the one who doesn't know how to enjoy herself."
+        },
+        {
+          "id": "S-001-SN0022",
+          "quote": "I usually end up changing plans",
+          "group": "her",
+          "tip": "This is the moment where the pattern shows up in her own behavior. She is adapting herself around his mood, which feels cooperative now but can become the default."
+        },
+        {
+          "id": "S-001-SN0023",
+          "quote": "I’ve started checking with him before I say yes to anything",
+          "group": "move",
+          "tip": "This is the quietest and most important line. She is beginning to route her decisions through him, which shows how the relationship is already becoming a filter on her own choices."
+        }
       ]
     }
   ]
