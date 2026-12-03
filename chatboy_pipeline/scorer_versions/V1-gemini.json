@@ -1,0 +1,14 @@
+{
+  "version": "V1-gemini",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "max_tokens": 1500,
+  "detection_system": "prompts/detection_v1_system.txt",
+  "detection_user": "prompts/detection_v1_user.txt",
+  "reasoning_system": "prompts/reasoning_v1_system.txt",
+  "reasoning_user": "prompts/reasoning_v1_user.txt",
+  "include_reasoning_in_key": false,
+  "strict_evidence": true,
+  "notes": "Same prompts as V1, run on Gemini 3.5 Flash-Lite (free tier, no card needed, no extended thinking, fast). Switched here after Google retired gemini-2.5-flash-lite and gemini-3.8-flash in quick succession; this exact model name came from Google's own 404 error message pointing to the replacement."
+}

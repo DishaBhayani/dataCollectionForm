@@ -1,0 +1,26 @@
+SCENARIO
+{scenario_text}
+
+QUESTION THE PERSON WAS ASKED
+{question}
+
+THE PERSON'S ANSWER
+<answer>
+{response}
+</answer>
+
+TASK
+For each of the four criteria, decide whether the answer meets it.
+
+1. conclusion: the answer states a clear conclusion or explanation about the relationship or the other person's behavior.
+2. evidence: the answer supports it with specific evidence from the story, by quoting it or pointing to a specific moment.
+3. alternative: the answer considers at least one alternative explanation or reading.
+4. would_change: the answer says what evidence or information would change its conclusion.
+
+Rules:
+- Mark a criterion met only if the answer clearly does it. Do not give credit for what is merely implied.
+- For every criterion you mark met, copy exact words from the answer that show it into "quote". Copy one continuous passage, unchanged.
+- If a criterion is not met, set "met" to false and "quote" to an empty string.
+
+Reply with only this JSON and no other text:
+{"conclusion": {"met": true, "quote": "..."}, "evidence": {"met": true, "quote": "..."}, "alternative": {"met": false, "quote": ""}, "would_change": {"met": false, "quote": ""}}

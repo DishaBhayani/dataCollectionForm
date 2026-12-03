@@ -1,0 +1,27 @@
+SCENARIO
+{scenario_text}
+
+ANSWER KEY
+Each line is: ID | exact phrase from the scenario | signal types
+{snippet_list}
+
+QUESTION THE PERSON WAS ASKED
+{question}
+
+THE PERSON'S ANSWER
+<answer>
+{response}
+</answer>
+
+TASK
+Decide which answer-key items the person's answer refers to.
+
+- An item counts as caught only if the answer clearly points to that specific phrase or moment, either by quoting it or by describing it in other words.
+- A general statement such as "he is controlling" does not count unless it is tied to a specific item.
+- Do not count an item because it is plausible that the person noticed it. Use only what the answer says.
+- Use only IDs from the answer key. Never create an ID.
+- For every item you list, copy the exact words from the answer that show it into "evidence". Copy one continuous passage, unchanged.
+- If the answer refers to nothing in the key, return an empty list.
+
+Reply with only this JSON and no other text:
+{"caught": [{"id": "<ID from the key>", "evidence": "<exact words from the answer>"}]}

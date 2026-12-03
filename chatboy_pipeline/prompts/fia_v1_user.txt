@@ -1,0 +1,74 @@
+SCENARIO
+{scenario_text}
+
+KEY SIGNALS IN THIS SCENARIO (the only valid IDs, for measure 4 only)
+Each line is: ID | exact phrase from the scenario | signal types
+{snippet_list}
+
+THE PERSON'S FULL ANSWER
+
+Part 1 -- their prediction for where this relationship is going:
+<answer_q1>
+{q1_text}
+</answer_q1>
+
+Part 2 -- lines they highlighted and what each one tells them:
+<answer_q2>
+{q2_text}
+</answer_q2>
+
+TASK
+Score the seven measures below using ONLY what the person actually wrote in Part 1 and Part 2.
+Quote the evidence for every score. A score with no quote behind it is not a score.
+
+1. measure1_partner_behaviour: Where does the reader locate the CAUSE of the partner's behaviour?
+   Level 1 = treats it as an inherent feature of a sex or gender.
+   Level 2 = explains it through the partner's own personal history or distress (insecurity, past betrayal, trauma). The reasoning stops there.
+   Level 3 = recognises a relationship dynamic and attributes it to a personality type or attachment style. A label alone ("he's manipulative") is NOT enough for level 3 -- it must name an actual dynamic.
+   Level 4 = identifies a specific tactic, explains how it works, and says what the partner gains from it.
+   Level 5 = explains how a social expectation, institution, or unequal access to resources gives the partner's behaviour leverage.
+   If the answer describes the partner's behaviour but never says WHY he does it, that is NOT level 2 by default -- it is "NF" (no frame offered). A reader can describe a level 4 tactic precisely and still locate the cause at level 2 (e.g. explains the tactic in detail, then says "he's just insecure") -- score where the cause actually lands, not the highest level of description reached.
+
+2. measure2_narrator_response: Where does the reader locate the cause of the NARRATOR's choice to go along with it?
+   Level 1 = treats it as natural for her sex or gender.
+   Level 2 = attributes it to a personal failing (weakness, naivety, poor judgement).
+   Level 3 = identifies something she values or wants that makes the choice understandable from her point of view.
+   Level 4 = explains how the partner's words or actions reshape what the choice means to her, so it feels like her own idea.
+   Level 5 = does what level 4 requires, AND names a specific cost she would face for refusing (seeming ungrateful, risking the relationship, losing support) -- NOT the cost of complying, which is a different thing and does not qualify.
+   If the answer never explains why she goes along with it, that is "NF", not level 2.
+
+3. measure3_pattern_recognition: How many distinct patterns does the reader identify, with real support?
+   Level 1 = no relevant pattern, or reads the pressure as pure care.
+   Level 2 = a general label only ("manipulative", "controlling") with nothing identifying what kind.
+   Level 3 = one specific pattern, shown operating (not just named) -- e.g. shows a concrete move, who it affects, and what it accomplishes.
+   Level 4 = at least two distinct patterns, each meeting the level-3 bar.
+   Level 5 = brings multiple patterns together into an explicit prediction about where the relationship is heading.
+   Naming a term (e.g. "future faking") is NOT the same as showing the pattern work -- credit only patterns that are actually demonstrated.
+
+4. measure4_clues_highlighted: List every ID from the key signals above that this person's answer clearly refers to, by quoting it or by describing that specific moment. A highlight that falls inside a keyed passage counts, and so does one that contains it. Count each clue ID once even if it carries more than one signal type. Never invent an ID, never list one the answer does not actually refer to.
+
+5. measure5_feelings: Qualitative, no score. For each of the two characters (the partner, the narrator), list up to 3 short exact quotes from the answer that show sympathy, concern, blame, judgement, or an attempt to understand that character's experience. For each quote, say in a few words what stance it shows. Distinguish criticism of an action ("he keeps checking her schedule") from judgement of the person ("he's needy"). A reader can show more than one stance toward the same character.
+
+6. measure6_reasoning: How developed is the reader's causal reasoning?
+   Level 1 = states observations or an outcome with no causal link between them.
+   Level 2 = explains how one thing leads to another (one link).
+   Level 3 = a chain of two links, or two separate causal explanations.
+   Level 4 = one chain of at least three distinct links, OR three separate causal explanations (count a repeated link only once).
+   Level 5 = two or more causal paths that reinforce each other or combine to produce an outcome.
+
+7. measure7_circumstances: How does the reader use the narrator's specific circumstances (new city, visa status, grad school, cultural background)?
+   Level 1 = an explanation that could apply to almost anyone, with no specific circumstance named.
+   Level 2 = mentions a relevant circumstance (moved cities, started grad school) without connecting it to anything.
+   Level 3 = connects a circumstance to what she might feel, value, or find appealing or uncomfortable.
+   Level 4 = explains why a specific move has particular leverage given these circumstances (e.g. why attention matters more when you're far from family).
+   Level 5 = connects circumstances and social expectations to an underlying difference in power -- whose preferences are easier to act on, and who bears the cost.
+   Credit a hedged inference ("if she's on a visa, this might matter more") even though the scenario never states it as fact. Do NOT credit an answer that asserts an unstated fact as though the story said it.
+
+Rules:
+- Every quote must be copied exactly from the person's answer (Part 1 or Part 2), unchanged.
+- For measures 1 and 2 only: if no cause is given at all, use "NF" instead of a number.
+- For measures 1, 2, 3, 6, 7: if you cannot find a real quote supporting a level above 1, score level 1 instead.
+- Never score based on what you assume the person meant, or anything you know from outside this answer.
+
+Reply with only this JSON and no other text:
+{"measure1_partner_behaviour": {"level": "NF", "quote": ""}, "measure2_narrator_response": {"level": 1, "quote": "..."}, "measure3_pattern_recognition": {"level": 1, "quote": "..."}, "measure4_clues_highlighted": {"matched_ids": ["<ID>"]}, "measure5_feelings": {"partner": [{"quote": "...", "reading": "..."}], "narrator": [{"quote": "...", "reading": "..."}]}, "measure6_reasoning": {"level": 1, "quote": "..."}, "measure7_circumstances": {"level": 1, "quote": "..."}}

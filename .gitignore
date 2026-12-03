@@ -1,0 +1,7 @@
+chatboy_pipeline/dataCollectionForm/
+.DS_Store
+__pycache__/
+chatboy_pipeline/runs/
+chatboy_pipeline/data/v13_batch_*.json
+chatboy_pipeline/data/Responses_Reshaped_for_Notion.csv
+chatboy_pipeline/data/notion_*.csv

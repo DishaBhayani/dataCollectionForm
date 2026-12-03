@@ -1,0 +1,11 @@
+{
+    "version": "V5-fia-gemini",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "max_tokens": 2000,
+    "fia_system": "prompts/fia_v1_system.txt",
+    "fia_user": "prompts/fia_v1_user.txt",
+    "include_reasoning_in_key": false,
+    "notes": "Lauren's 7-measure FIA scoring package, delivered Nov 21 2026. Measures 1-3, 6, 7 are levelled 1-5 (1 and 2 may report NF instead of a level). Measure 4 is a raw clue count, 0-23, never averaged with the rest. Measure 5 is qualitative quotes only, no score. No composite is produced -- that is a deliberate design decision in Lauren's package, not a gap."
+  }

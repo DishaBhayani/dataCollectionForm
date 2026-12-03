@@ -1,0 +1,4 @@
+pandas>=2.0
+anthropic>=0.40    # only needed for provider "anthropic"
+openai>=1.0        # only needed for provider "openai"
+google-genai>=0.3  # only needed for provider "gemini" (has a free tier, no card needed)
