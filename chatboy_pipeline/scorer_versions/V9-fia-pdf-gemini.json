@@ -1,0 +1,11 @@
+{
+    "version": "V9-fia-pdf-gemini",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "max_tokens": 2000,
+    "fia_pdf_system": "prompts/fia_pdf_v1_system.txt",
+    "fia_pdf_user": "prompts/fia_pdf_v1_user.txt",
+    "include_reasoning_in_key": false,
+    "notes": "Uses ONLY FIA-rubric-and-visuals.pdf, word for word -- not the longer scoring package, not the Erika/Josseline example pages. Measures 1 and 2 support multiple levels at once (e.g. 2;4). Every evidence quote must come from the reader's own words (prediction + comments), never the highlighted story text. Measure 4 (clues) is computed entirely in code from the real highlighted text. No total score."
+  }

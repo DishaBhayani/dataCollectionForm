@@ -1,0 +1,12 @@
+{
+    "version": "V4-holistic-gemini",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": 0,
+    "max_tokens": 1500,
+    "holistic_system": "prompts/holistic_v1_system.txt",
+    "holistic_user": "prompts/holistic_v2_user.txt",
+    "include_reasoning_in_key": false,
+    "notes": "Fixes the 3 worst-performing criteria from V3's human-validation check (30% agreement)."
+  }
+  

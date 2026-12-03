@@ -1,0 +1,12 @@
+{
+  "MOCK": {
+    "hash": "ecdafca713a92f4b",
+    "locked": true,
+    "registered_at": "2026-11-11T05:32:22.391455+00:00"
+  },
+  "MOCK-NOISY": {
+    "hash": "ad5fdf5485ef74c6",
+    "locked": true,
+    "registered_at": "2026-11-16T17:53:29.608291+00:00"
+  }
+}

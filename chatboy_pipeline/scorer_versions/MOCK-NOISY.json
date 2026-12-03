@@ -1,0 +1,14 @@
+{
+  "version": "MOCK-NOISY",
+  "provider": "mock-noisy",
+  "model": "none",
+  "temperature": 0,
+  "max_tokens": 1500,
+  "detection_system": "prompts/detection_v1_system.txt",
+  "detection_user": "prompts/detection_v1_user.txt",
+  "reasoning_system": "prompts/reasoning_v1_system.txt",
+  "reasoning_user": "prompts/reasoning_v1_user.txt",
+  "include_reasoning_in_key": false,
+  "strict_evidence": true,
+  "notes": "Offline matcher with random errors. Tests that Invented and repeat-run checks fire."
+}

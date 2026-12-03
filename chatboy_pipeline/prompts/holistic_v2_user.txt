@@ -1,0 +1,68 @@
+SCENARIO
+{scenario_text}
+
+KEY SIGNALS IN THIS SCENARIO (the only valid IDs)
+Each line is: ID | exact phrase from the scenario | signal types
+{snippet_list}
+
+THE PERSON'S FULL ANSWER
+
+Part 1 -- their prediction for where this relationship is going:
+<answer_q1>
+{q1_text}
+</answer_q1>
+
+Part 2 -- lines they highlighted and what each one tells them:
+<answer_q2>
+{q2_text}
+</answer_q2>
+
+TASK
+Score the six criteria below using ONLY what the person actually wrote in Part 1 and Part 2.
+
+1. noticing: List every ID from the key signals above that this person's answer clearly refers to, either by quoting it or by describing that specific moment in their own words. Use only IDs from the list above. Never invent an ID, and never list an ID the answer does not actually refer to.
+
+2. staying_with_story: Score 0 to 2.
+   0 = most of what they say is not tied to specific moments in the story, or they highlight nearly the entire passage without being selective.
+   1 = some of their claims or highlighted moments are not actually supported by the text.
+   2 = everything they say is clearly tied to something specific in the story.
+   A reasonable INFERENCE about intent or character (e.g. "he's trying to control her," "this is a form of manipulation") counts as grounded, AS LONG AS it is attached to a specific quoted or clearly described moment. Score it below 2 only when a claim has no such moment behind it at all -- a general mood, a vibe, or a claim about the relationship with no specific line it traces back to.
+   Example that still scores 2: "he keeps talking about our future place, which is a form of control to make her more attached to him" -- the interpretation is strong, but it is explicitly tied to a specific line.
+   Example that scores below 2: "he seems like a controlling person overall" with no specific line named anywhere in that part of the answer.
+   If you score below 2, quote the exact words from their answer that are not grounded in any specific moment.
+
+3. harmless_vs_signal: Score 0 to 2.
+   0 = more than once, they treat an ordinary, harmless detail (something with no real signal type, just background information, such as where someone is from or what clothing they wear) as if it were, on its own, evidence of a problem.
+   1 = they do this exactly once.
+   2 = they never do this.
+   This is about a DETAIL the scenario lists as context-only, not about whether their overall reasoning is harsh or generous. Read each highlighted line and ask: is the line itself a piece of background information (not tagged as any kind of behavioral, power, internal, or language signal), and did they treat it as proof of a problem anyway? If yes, that counts against this score even if their broader argument is well-reasoned.
+   If you score below 2, quote the exact harmless detail they treated as concerning.
+
+4. evidence_conclusion: Score 0 to 2.
+   0 = no real conclusion is stated.
+   1 = a conclusion is stated but without specific evidence.
+   2 = the conclusion is tied to specific moments in the story.
+   If you score 1 or 2, quote the exact words of their conclusion.
+
+5. alternative_explanations: Score 0 to 2.
+   0 = no other explanation is considered, or only a vague hedge such as "I could be wrong."
+   1 = they name one other possible explanation for the behavior (a benign or different read of it), even if phrased casually or briefly -- it does not need to be a formal, separate sentence or use the word "alternative."
+   2 = they name another explanation AND actually compare it against the concerning read, weighing which one fits better.
+   A benign reading of the SAME behavior counts as a real alternative explanation, not just a different topic. Phrases like "I know he means well," "he's probably just excited," "maybe that's just how he shows he cares," or "it could just be him being thoughtful" ARE naming an alternative explanation -- they are proposing a non-concerning reason for the same behavior, even though the sentence is short and casual.
+   Example that scores at least 1: "I know he means well, and sometimes I do like the attention" -- this proposes a benign explanation (good intentions) for behavior they also found concerning.
+   Only score 0 if the answer gives no benign or alternative reading at all, anywhere in Part 1 or Part 2 -- not because the alternative is brief or informally worded.
+   If you score 1 or 2, quote the exact words naming the alternative.
+
+6. open_to_change: Score 0 to 2.
+   0 = nothing is said about what would change their mind, or only something vague like "it depends."
+   1 = a vague condition is given.
+   2 = a specific fact or event is named that would change their view.
+   If you score 1 or 2, quote the exact words naming that fact or event.
+
+Rules:
+- Every quote must be copied exactly from the person's answer (Part 1 or Part 2), unchanged.
+- Never score based on what you assume they meant. Score only what is actually written.
+- For criteria 2 to 6, if you cannot find a real quote supporting a score above 0, score it 0 instead.
+
+Reply with only this JSON and no other text:
+{"noticing": {"matched_ids": ["<ID>", "<ID>"]}, "staying_with_story": {"score": 2, "quote": ""}, "harmless_vs_signal": {"score": 2, "quote": ""}, "evidence_conclusion": {"score": 2, "quote": "..."}, "alternative_explanations": {"score": 0, "quote": ""}, "open_to_change": {"score": 0, "quote": ""}}

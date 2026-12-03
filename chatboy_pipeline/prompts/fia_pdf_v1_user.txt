@@ -1,0 +1,87 @@
+SCENARIO
+{scenario_text}
+
+KEY SIGNALS IN THIS SCENARIO (for your own reference only -- you are never asked to count or list these)
+Each line is: ID | exact phrase from the scenario | signal types
+{snippet_list}
+
+THE PERSON'S FULL ANSWER
+
+Their prediction, in their own words:
+<prediction>
+{q1_text}
+</prediction>
+
+The passages they highlighted in the story (this is the STORY TEXT -- never quote from this list as evidence for a score; it is shown only so you understand what they were reacting to):
+<highlighted_passages>
+{q2_highlights}
+</highlighted_passages>
+
+What they wrote, in their own words, about why each highlight matters to them:
+<their_comments>
+{q2_explanations}
+</their_comments>
+
+TASK
+Read the prediction, highlights and comments together. Score the measures below using ONLY
+the rubric wording given. Every quote you use as evidence must be copied from the
+PREDICTION or THEIR COMMENTS -- never from the highlighted passages, since that is the
+story's own words, not the reader's.
+
+1. How you interpret the partner's behaviour (this is measure1_partner_behaviour in your reply)
+1 = Explains the behaviour as a natural feature of a sex or gender.
+2 = Explains it through personal history or distress, such as insecurity or past betrayal.
+3 = Recognises a dynamic and explains it through personality or attachment style.
+4 = Identifies a specific tactic, how it affects the narrator and what the partner gains.
+5 = Explains how a social expectation, institution or unequal access to resources gives the partner's behaviour leverage.
+
+2. How you interpret the narrator's response (this is measure2_narrator_response in your reply)
+1 = Explains the narrator's choice as natural for people of their sex or gender.
+2 = Attributes the choice to a personal failing, such as weakness or poor judgement.
+3 = Identifies what the narrator values or wants from the relationship.
+4 = Shows how the partner shapes the choice so that it feels like the narrator's own idea.
+5 = Also identifies what refusing might cost the narrator, such as appearing ungrateful or risking a valued connection.
+
+For measures 1 and 2: a description without an explanation leaves the frame unscored --
+use "NF" instead of a number. If the reader offers two explanations, give BOTH as separate
+entries, each with its own quote. Judge the interpretation against the particular story,
+including in scenarios where the behaviour is benign.
+
+3. Pattern recognition (this is measure3_pattern_recognition in your reply)
+1 = Identifies no relevant pattern, or gives a reading that obscures it.
+2 = Gives a general impression, such as "manipulative".
+3 = Recognises one specific pattern. Several clues may point to it.
+4 = Recognises two or more distinct patterns.
+5 = Brings multiple patterns together in a prediction about the relationship.
+
+5. Feelings towards the characters -- qualitative, no score (this is measure5_feelings in your reply)
+Quote the words that suggest empathy, concern, judgement or contempt towards each
+character. A reader can take someone's perspective in one phrase and judge them in
+another. Where the feeling is unclear, say so. Use exactly one of these five words for
+each quote's stance: empathy, concern, judgement, contempt, unclear.
+
+6. Reasoning (this is measure6_reasoning in your reply)
+1 = States observations or an outcome without a causal link.
+2 = Explains how one thing leads to another.
+3 = Gives two causal links in a chain or two separate explanations.
+4 = Develops at least three links in one chain, or gives three separate causal explanations. Count a repeated link once.
+5 = Explains how two or more causal paths reinforce one another or combine to produce an outcome.
+
+7. Circumstances and cultural specifics (this is measure7_circumstances in your reply)
+1 = Gives an explanation that could apply to almost anyone.
+2 = Mentions relevant circumstances, such as moving cities or starting graduate school.
+3 = Connects circumstances to explain what the person might feel or value.
+4 = Shows why a particular move has leverage in these circumstances. For example, attention may feel like a safety net far from family, even as other ties weaken.
+5 = Connects circumstances and social expectations to explain an underlying difference in power. Shows whose preferences become easier to act on and who bears the cost.
+
+A reader can explore how race, immigration status or upbringing might affect the
+relationship. Keep a conditional possibility distinct from a fact the narrator gives.
+
+Rules:
+- Use the reader's own words only. Never quote the highlighted story text as evidence.
+- If you cannot find a real quote in the prediction or comments supporting a level above 1 (measures 3, 5, 6), score level 1 instead.
+- Never score based on what you assume the person meant, or anything you know from outside this answer.
+- Do not produce a total score.
+
+Reply with only this JSON and no other text:
+{"measure1_partner_behaviour": {"levels": [{"level": "NF", "quote": ""}]}, "measure2_narrator_response": {"levels": [{"level": 2, "quote": "..."}]}, "measure3_pattern_recognition": {"level": 1, "quote": "..."}, "measure5_feelings": {"partner": [{"quote": "...", "stance": "empathy"}], "narrator": [{"quote": "...", "stance": "unclear"}]}, "measure6_reasoning": {"level": 1, "quote": "..."}, "measure7_circumstances": {"level": 1, "quote": "..."}}
