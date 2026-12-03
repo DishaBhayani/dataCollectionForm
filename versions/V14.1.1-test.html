@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Social Discernment Test (V14.1: window under selection)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&family=Lato:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="results.css">
 <style>
   :root {
     --fia-charcoal: #454545;
@@ -751,7 +752,7 @@
     <p>Your response has been recorded. We really appreciate the time you took to share how you read the story.</p>
     <p class="thanks-close">You can close this page now.</p>
   </div>
-  <div id="score-result" hidden></div>
+  <div id="score-result" class="res" hidden></div>
   <!-- Shown only with ?researcher on the link -->
   <div class="completion-stats" id="researcher-summary" hidden>
     <div class="stat-row"><span class="stat-label">Response code</span><span id="stat-participant"></span></div>
@@ -818,12 +819,14 @@
   const PARAGRAPHS = [];
   const SECTIONS = [];
   let SCENARIO_ID = '';
+  let CLUES = [];   // the keyed passages for this story (scenarios.json), used by the results screen
 
   function splitIntoSections(paragraph) {
     return paragraph.split(/(?<=[.,!?;:][\u201d"']?)\s+/).filter(Boolean);
   }
   function useScenario(sc) {
     SCENARIO_ID = sc.id;
+    CLUES = Array.isArray(sc.clues) ? sc.clues : [];
     PARAGRAPHS.length = 0;
     SECTIONS.length = 0;
     sc.paragraphs.forEach(p => PARAGRAPHS.push(p));
@@ -2318,6 +2321,7 @@
     state.elapsed = Math.round((Date.now() - state.sessionStart) / 1000);
     let savedNote = 'Not set up (testing)';
     let scoreResult = null;
+    let scoreDetail = null;
     let payload = null;
     if (SHEET_ENDPOINT) {
       btn.disabled = true;
@@ -2356,35 +2360,31 @@
         if (!payload) payload = await buildSheetPayload();
         const res = await fetch(SCORE_ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
         const out = JSON.parse(await res.text());
-        if (out.ok) scoreResult = out.measures;
+        if (out.ok) { scoreResult = out.measures; scoreDetail = out.detail || null; }
       } catch (err) {
         console.error('Scoring failed (not shown to the participant):', err);
         /* Scoring is a bonus for the participant, never a reason to block submission --
            the response is already saved above, regardless of what happens here. */
       }
     }
-    showCompletion(savedNote, scoreResult);
+    showCompletion(savedNote, scoreResult, scoreDetail);
   }
 
-  function showCompletion(savedNote, scoreResult) {
+  function showCompletion(savedNote, scoreResult, scoreDetail) {
     document.getElementById('stat-participant').textContent = state.participant.code;
     document.getElementById('stat-time').textContent = fmt(state.elapsed);
     document.getElementById('stat-highlights').textContent = String(allQuoteGroups().length);
     document.getElementById('stat-voice').textContent = String(Object.keys(state.voice).length);
     document.getElementById('stat-saved').textContent = savedNote;
     const scoreBox = document.getElementById('score-result');
-    if (scoreResult && scoreBox) {
-      scoreBox.hidden = false;
-      scoreBox.innerHTML =
-        '<h3>A quick look at your reading</h3>' +
-        '<p class="hint">This is an early, experimental score — not a judgement of you, just a look at how the test reads your answer.</p>' +
-        '<div class="completion-stats">' +
-          scoreRow_('How you read the partner’s behaviour', scoreResult.m1) +
-          scoreRow_('How you read the narrator’s response', scoreResult.m2) +
-          scoreRow_('Pattern recognition', scoreResult.m3) +
-          scoreRow_('Reasoning', scoreResult.m6) +
-          scoreRow_('Circumstances and context', scoreResult.m7) +
-        '</div>';
+    if (scoreResult && scoreBox && window.FIAResults) {
+      try {
+        FIAResults.render(scoreBox, resultsContext(scoreResult, scoreDetail));
+        scoreBox.hidden = false;
+      } catch (err) {
+        console.error('Could not draw the results (the thank-you still shows):', err);
+        scoreBox.hidden = true;
+      }
     } else if (scoreBox) {
       scoreBox.hidden = true;
     }
@@ -2394,9 +2394,24 @@
     document.getElementById('researcher-summary').hidden = !RESEARCHER;
     window.scrollTo(0, 0);
   }
-  function scoreRow_(label, value) {
-    const shown = value == null ? 'Not scored' : String(value);
-    return '<div class="stat-row"><span class="stat-label">' + label + '</span><span>' + shown + '</span></div>';
+  /* What the results screen needs, taken from the answers the participant just gave. */
+  function resultsContext(measures, detail) {
+    const qs = questions();
+    const q2 = qs[1];
+    const noteKey = q2.fields[0].key;
+    return {
+      measures: measures,
+      detail: detail,
+      paragraphs: PARAGRAPHS,
+      clues: CLUES,
+      highlights: state.items[q2.id].map(item => ({
+        quote: quoteText(item.sectionIds),
+        explanation: (state.text[q2.id + '.' + item.id + '.' + noteKey] || '').trim()
+      })),
+      prediction: (state.text[qs[0].id + '.answer'] || '').trim(),
+      elapsed: fmt(state.elapsed),
+      showExamples: SCENARIO_ID === 'S-002'   // the rubric's example answers are written for this story
+    };
   }
 
   /* =========================================================
@@ -2664,5 +2679,6 @@
   })();
 </script>
 
+<script src="results.js"></script>
 </body>
 </html>
