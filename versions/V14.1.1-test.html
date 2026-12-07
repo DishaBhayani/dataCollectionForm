@@ -752,6 +752,7 @@
     <p>Your response has been recorded. We really appreciate the time you took to share how you read the story.</p>
     <p class="thanks-close">You can close this page now.</p>
   </div>
+  <p class="hint" id="score-note" hidden>Here’s how your reading lined up with the story. This is an early version, so treat it as feedback, not a grade.</p>
   <div id="score-result" class="res" hidden></div>
   <!-- Shown only with ?researcher on the link -->
   <div class="completion-stats" id="researcher-summary" hidden>
@@ -910,7 +911,20 @@
       chooserHidden: false,
       sel: new Set(),
       showErrors: false,
-      firstReview: null   // snapshot taken the first time the participant reaches Review and submit
+      firstReview: null,  // snapshot taken the first time the participant reaches Review and submit
+      review: {           // what the participant does on Review and submit (not shown to them)
+        decision: null,           // 'revise' | 'confident': answer to "One last look"; cleared whenever they leave to edit
+        decisionHistory: [],      // every choice made, with seconds on the review screen when it was made
+        infoChoice: null,         // 'enough' | 'more': answer to "Before you submit"
+        infoAtSecond: null,
+        visits: 0,
+        prevStep: null,
+        editTaps: 0,
+        editTapsByQuestion: {},
+        seconds: 0,               // seconds spent on the review screen with the tab visible
+        firstDecisionSecond: null,
+        reachedBottom: false
+      }
     };
   }
   let state = freshState();
@@ -2160,6 +2174,27 @@
     };
   }
 
+  /* How the participant used Review and submit (decisions, timing, edit taps, the "want to know more" answer). */
+  function engagementData() {
+    const R = state.review;
+    const text = (state.text['moreinfo.questions'] || '').trim();
+    const more = R.infoChoice === 'more';
+    return {
+      finalDecision: R.decision,
+      decisionHistory: R.decisionHistory,
+      secondsOnReview: Math.round(R.seconds),
+      secondsToFirstDecision: R.firstDecisionSecond,
+      reviewVisits: R.visits,
+      editTaps: R.editTaps,
+      editTapsByQuestion: R.editTapsByQuestion,
+      reachedBottom: R.reachedBottom,
+      enoughToJudge: R.infoChoice === null ? null : R.infoChoice === 'enough',
+      moreInfoAnsweredAtSecond: R.infoAtSecond,
+      moreInfoQuestions: more ? text : '',
+      moreInfoWordCount: more && text ? text.split(/\s+/).length : 0
+    };
+  }
+
   function takeFirstReviewSnapshot() {
     if (state.firstReview) return;
     state.firstReview = { at: Date.now(), answers: currentAnswers() };
@@ -2237,6 +2272,8 @@
       const header = el('div', 'review-block-header');
       header.appendChild(el('h3', null, 'Question ' + (idx + 1)));
       header.appendChild(button('text-link-btn', 'Edit', () => {
+        state.review.editTaps++;
+        state.review.editTapsByQuestion[q.id] = (state.review.editTapsByQuestion[q.id] || 0) + 1;
         state.step = idx + 1;
         renderApp();
         scrollToEl('q-' + q.id);
@@ -2308,12 +2345,96 @@
       stepContainer.appendChild(block);
     });
 
+    /* ---- One last look: a deliberate decision, so "no change" is recorded rather than assumed ---- */
+    const R = state.review;
+    const secNow = () => Math.round(R.seconds);
+    const gate = el('div', 'review-block');
+    gate.id = 'review-gate';
+    gate.appendChild(el('h3', null, 'One last look'));
+    gate.appendChild(el('p', 'hint', 'Thinking about the whole story and all your answers together, would you change anything?'));
+    const gateChips = el('div', 'chips');
+    gateChips.setAttribute('role', 'group');
+    gateChips.setAttribute('aria-label', 'One last look');
+    [['revise', 'Yes, let me revise'], ['confident', 'No, I’m confident']].forEach(opt => {
+      const b = button('chip', opt[1], () => {
+        if (R.decision === opt[0]) return;
+        R.decision = opt[0];
+        R.decisionHistory.push({ choice: opt[0], atSecond: secNow() });
+        if (R.firstDecisionSecond === null) R.firstDecisionSecond = secNow();
+        renderApp();
+      });
+      b.setAttribute('aria-pressed', R.decision === opt[0] ? 'true' : 'false');
+      gateChips.appendChild(b);
+    });
+    gate.appendChild(gateChips);
+    if (R.decision === 'revise') {
+      const note = el('p', 'hint', 'Tap Edit on the answer you want to change. When you come back, you’ll be asked once more.');
+      note.style.margin = '12px 0 0';
+      gate.appendChild(note);
+    }
+    stepContainer.appendChild(gate);
+
+    /* ---- Before you submit: enough to judge, or what would they want to find out ---- */
+    const MORE_KEY = 'moreinfo.questions';
+    const info = el('div', 'review-block');
+    info.id = 'review-info';
+    info.appendChild(el('h3', null, 'Before you submit'));
+    info.appendChild(el('p', 'hint', 'Do you feel you have enough to judge this situation?'));
+    const infoChips = el('div', 'chips');
+    infoChips.setAttribute('role', 'group');
+    infoChips.setAttribute('aria-label', 'Before you submit');
+    [['enough', 'I have enough to judge'], ['more', 'I’d want to know more']].forEach(opt => {
+      const b = button('chip', opt[1], () => {
+        if (R.infoChoice === opt[0]) return;
+        R.infoChoice = opt[0];
+        if (R.infoAtSecond === null) R.infoAtSecond = secNow();
+        renderApp();
+      });
+      b.setAttribute('aria-pressed', R.infoChoice === opt[0] ? 'true' : 'false');
+      infoChips.appendChild(b);
+    });
+    info.appendChild(infoChips);
+    let moreField = null;
+    if (R.infoChoice === 'more') {
+      moreField = textField(MORE_KEY, 'What would you want to find out? Write the questions you’d ask.', 'Type your questions, or record a voice note…');
+      moreField.style.marginTop = '16px';
+      info.appendChild(moreField);
+    }
+    stepContainer.appendChild(info);
+
     const saveError = el('p', 'form-error', '');
     saveError.setAttribute('role', 'alert');
     saveError.hidden = true;
     stepContainer.appendChild(saveError);
     const submitBtn = button('fia-btn', 'Submit response', () => submitResponse(submitBtn, saveError));
     stepContainer.appendChild(submitBtn);
+    const submitHint = el('p', 'continue-hint', '');
+    submitHint.id = 'submit-hint';
+    submitBtn.setAttribute('aria-describedby', 'submit-hint');
+    stepContainer.appendChild(submitHint);
+
+    /* Submit unlocks only after both questions are answered and the participant has said they are confident. */
+    const infoAnswered = () => R.infoChoice === 'enough' ||
+      (R.infoChoice === 'more' && !!((state.text[MORE_KEY] || '').trim() || state.voice[MORE_KEY]));
+    const syncSubmit = () => {
+      const ok = R.decision === 'confident' && infoAnswered();
+      submitBtn.disabled = !ok;
+      submitHint.hidden = ok;
+      submitHint.textContent = !R.decision ? 'Answer “One last look” to continue.'
+        : R.decision === 'revise' ? 'Make your changes, then come back and confirm.'
+        : !R.infoChoice ? 'Answer “Before you submit” to continue.'
+        : 'Write or record at least one question to continue.';
+    };
+    syncSubmit();
+    if (moreField) moreField.querySelector('textarea').addEventListener('input', syncSubmit);
+
+    /* Note whether the participant scrolled far enough to see the end of the page. */
+    if (!R.reachedBottom && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { R.reachedBottom = true; io.disconnect(); }
+      });
+      io.observe(submitBtn);
+    }
   }
 
   async function submitResponse(btn, errEl) {
@@ -2381,12 +2502,15 @@
       try {
         FIAResults.render(scoreBox, resultsContext(scoreResult, scoreDetail));
         scoreBox.hidden = false;
+        document.getElementById('score-note').hidden = false;
       } catch (err) {
         console.error('Could not draw the results (the thank-you still shows):', err);
         scoreBox.hidden = true;
+        document.getElementById('score-note').hidden = true;
       }
     } else if (scoreBox) {
       scoreBox.hidden = true;
+      document.getElementById('score-note').hidden = true;
     }
     appMain.hidden = true;
     screenComplete.hidden = false;
@@ -2455,6 +2579,8 @@
         reviewStatus: changes ? changes.statusById[item.id] : ''
       });
     }
+    const engagement = engagementData();
+    engagement.moreInfoVoice = state.review.infoChoice === 'more' ? await voiceRef('moreinfo.questions') : null;
     return {
       format: 'two-question',
       code: state.participant.code,
@@ -2466,6 +2592,7 @@
       secondsSpent: state.elapsed,
       prediction: prediction,
       review: changes,
+      engagement: engagement,
       highlights: highlights,
       voiceNotes: voiceNotes,
       full: buildExport()
@@ -2487,6 +2614,7 @@
       submittedAt: new Date().toISOString(),
       secondsSpent: state.elapsed,
       reviewChanges: reviewChanges(),
+      reviewEngagement: engagementData(),
       answers: questions().map(q => {
         const out = { id: q.id, question: q.text };
         if (q.kind === 'text') out.answer = answerOf(q.id + '.answer');
@@ -2547,13 +2675,13 @@
       '<h1>Why we are asking you to read a story</h1>' +
       '<p class="intro-lead">Social discernment is the ability to tell the difference between a communication problem and a deception strategy, between someone who means well and someone who does not. Everyone has some of it. Nobody has been able to measure it well.</p>' +
       '<div class="intro-why">' +
-        '<p>We are building a test that does. This is an early version, and today we are testing the test, not you. We want to know whether the questions make sense, whether people can answer them, and whether the answers tell us anything. Your reading of the story is the data.</p>' +
+        '<p>We are building a test that does. This is an early version of a test. We want to know whether the story tells us something, whether the questions make sense, and what the answers tell us. Your reading of the story is the data.</p>' +
       '</div>' +
       '<h3>What you will do</h3>' +
       '<ol class="intro-steps">' + INTRO_STEPS.map(s => '<li><span><strong>' + s[0] + '</strong> ' + s[1] + '</span></li>').join('') + '</ol>' +
       '<div class="intro-notes">' +
-        '<p>There are no right or wrong answers. Say what you notice and why. If you notice nothing in particular, say that; it is a valid answer and a useful one.</p>' +
-        '<p>It takes about 10 minutes. If anything in the story feels close to your own life, you can stop at any point.</p>' +
+        '<p>There are no right or wrong answers. Say what you notice and why. It takes about 10 minutes.</p>' +
+        '<p>If anything in the story feels close to your own life, you can stop at any point.</p>' +
       '</div>' +
       '<form id="intro-form" class="intro-form" novalidate>' +
         '<div class="field">' +
@@ -2566,6 +2694,7 @@
         '<h3>Your privacy and consent</h3>' +
         '<p class="consent">This is a research project run by the Feminine Intelligence Agency with students from Northeastern University.</p>' +
         '<p class="consent">Your answers are used only for this research. Nothing is saved until you submit. Responses are kept for 12 months at most.</p>' +
+        '<p class="consent">We also record how you move through the page, such as how long you spend on each screen.</p>' +
         '<p class="consent">By continuing, you confirm you are 18 or older and agree to take part.</p>' +
       '</div>';
     stepContainer.appendChild(wrap);
@@ -2630,6 +2759,12 @@
     const y = window.scrollY;
     const focusedId = document.activeElement && document.activeElement.id;
     renderProgress();
+    /* Count each arrival on Review; coming back after editing means the decision must be made again. */
+    if (state.step === 3 && state.review.prevStep !== 3) {
+      state.review.visits++;
+      if (state.review.visits > 1) state.review.decision = null;
+    }
+    state.review.prevStep = state.step;
     const oldChooser = document.getElementById('chooser');
     if (oldChooser) oldChooser.remove();
     document.body.classList.remove('sheet-on');
@@ -2642,6 +2777,15 @@
     window.scrollTo(0, y);
     if (focusedId) { const f = document.getElementById(focusedId); if (f && f.tagName === 'TEXTAREA') f.focus({ preventScroll: true }); }
   }
+
+  /* Seconds on the review screen, counted only while the tab is visible. */
+  let reviewLast = Date.now();
+  setInterval(() => {
+    const now = Date.now();
+    if (state.step === 3 && !appMain.hidden && !document.hidden) state.review.seconds += (now - reviewLast) / 1000;
+    reviewLast = now;
+  }, 1000);
+  document.addEventListener('visibilitychange', () => { reviewLast = Date.now(); });
 
   researcherFab.addEventListener('click', () => {
     if (rec) { rec.aborted = true; if (rec.stream) rec.stream.getTracks().forEach(t => t.stop()); rec = null; clearInterval(recTimer); }
