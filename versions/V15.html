@@ -819,8 +819,14 @@
   /* Saved with every response (in the sheet's Scenario column) so you can tell versions apart. */
   const PAGE_VERSION = 'V15';
 
-  const SHEET_ENDPOINT = 'https://script.google.com/a/macros/husky.neu.edu/s/AKfycbyysXAHcRS1iS9SL3y60okoDkLpd8FPphoTqqgCtUamH9S9R-oxwgGplWvmajvgT_uF/exec';
-  const SCORE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwJJxNV1zNrbHrS34lU1cGo9_ThTtUutb_2foLuZYQgCJ-lbPfCL0KabwsaAQDwYT8exQ/exec';
+  /* ===== FIA HANDOVER: REPLACE THESE TWO LINES WITH FIA'S OWN URLs =====
+     1. SHEET_ENDPOINT: the /exec URL of the collection script (Code_two_question.gs) deployed from
+        FIA's own Google Sheet.
+     2. SCORE_ENDPOINT: the /exec URL of the scoring script (Code_scoring.gs + ScoringKeys.gs) deployed
+        from FIA's own Apps Script project, with FIA's own GEMINI_API_KEY in its Script properties.
+     Until both are replaced, the page cannot save responses. See "Handover checklist" in README.md. */
+  const SHEET_ENDPOINT = 'FIA_SHEET_SCRIPT_URL_GOES_HERE';
+  const SCORE_ENDPOINT = 'FIA_SCORING_SCRIPT_URL_GOES_HERE';
 
   /* =========================================================
      Scenario content

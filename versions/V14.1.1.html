@@ -749,6 +749,7 @@
   <div class="thanks-card">
     <h1>Thank you!</h1>
     <p>Your response has been recorded. We really appreciate the time you took to share how you read the story.</p>
+    <div id="score-card" class="completion-stats" hidden></div>
     <p class="thanks-close">You can close this page now.</p>
   </div>
   <!-- Shown only with ?researcher on the link -->
@@ -804,7 +805,11 @@
   /* Saved with every response (in the sheet's Scenario column) so you can tell versions apart. */
   const PAGE_VERSION = 'V14.1';
 
-  const SHEET_ENDPOINT = 'https://script.google.com/a/macros/husky.neu.edu/s/AKfycbyysXAHcRS1iS9SL3y60okoDkLpd8FPphoTqqgCtUamH9S9R-oxwgGplWvmajvgT_uF/exec';
+  /* Live scoring: the /exec URL of the scoring Apps Script (Code_scoring.gs, a separate
+     deployment from the Sheet one). Leave '' to switch scoring off. */
+  const SCORE_ENDPOINT = '';
+
+  const SHEET_ENDPOINT = '';
 
   /* =========================================================
      Scenario content
@@ -2346,10 +2351,68 @@
         return;
       }
     }
-    showCompletion(savedNote);
+    btn.textContent = 'Scoring your response…';
+    const scored = await fetchScore();
+    showCompletion(savedNote, scored);
   }
 
-  function showCompletion(savedNote) {
+  /* Ask the scoring script for feedback. Never blocks or fails the submission: the response
+     is already saved, so on any error (or after 60 s) the participant just sees the normal thank-you.
+     Sent as plain text (no custom headers) because Apps Script web apps do not answer CORS preflights. */
+  async function fetchScore() {
+    if (!SCORE_ENDPOINT) return null;
+    let timer;
+    try {
+      const qs = questions();
+      const noteKey = qs[1].fields[0].key;
+      const body = {
+        code: state.participant.code,
+        scenario: SCENARIO_ID + ' (' + PAGE_VERSION + ')',
+        prediction: { text: (state.text[qs[0].id + '.answer'] || '').trim() },
+        highlights: state.items[qs[1].id].map(item => ({
+          quote: quoteText(item.sectionIds),
+          explanation: (state.text[qs[1].id + '.' + item.id + '.' + noteKey] || '').trim()
+        }))
+      };
+      const ctl = new AbortController();
+      timer = setTimeout(() => ctl.abort(), 60000);
+      const res = await fetch(SCORE_ENDPOINT, { method: 'POST', body: JSON.stringify(body), signal: ctl.signal });
+      const out = JSON.parse(await res.text());
+      return out.ok ? out.measures : null;
+    } catch (e) {
+      console.warn('Scoring unavailable (not shown to the participant):', e);
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function renderScore(m) {
+    const card = document.getElementById('score-card');
+    if (!m) { card.hidden = true; return; }
+    const rows = [
+      ['How you read the partner’s behaviour', m.m1],
+      ['How you read the narrator’s response', m.m2],
+      ['Pattern recognition', m.m3],
+      ['Reasoning', m.m6],
+      ['Circumstances and context', m.m7]
+    ];
+    card.textContent = '';
+    const h = el('h3', '', 'A quick look at your reading');
+    const note = el('p', 'hint', 'This is an early, experimental score. It is not a judgement of you, just a look at how the test reads your answer. Levels run from 1 to 5.');
+    card.appendChild(h);
+    card.appendChild(note);
+    rows.forEach(r => {
+      const row = el('div', 'stat-row');
+      row.appendChild(el('span', 'stat-label', r[0]));
+      row.appendChild(el('span', '', r[1] == null ? 'Not scored' : String(r[1])));
+      card.appendChild(row);
+    });
+    card.hidden = false;
+  }
+
+  function showCompletion(savedNote, scored) {
+    renderScore(scored);
     document.getElementById('stat-participant').textContent = state.participant.code;
     document.getElementById('stat-time').textContent = fmt(state.elapsed);
     document.getElementById('stat-highlights').textContent = String(allQuoteGroups().length);
